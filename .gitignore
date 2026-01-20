@@ -1,0 +1,9 @@
+# VS Code settings
+.vscode/
+
+# Environment file
+.env
+
+# OS files
+Thumbs.db
+.DS_Store

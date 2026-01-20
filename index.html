@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partixy - Search Part Time workerForm</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* New CSS for Category Dropdown */
+        .category-dropdown-section {
+            padding: 60px 0;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+        }
+        
+        .dropdown-container {
+            max-width: 800px;
+            margin: 30px auto;
+            position: relative;
+        }
+        
+        .dropdown-btn {
+            width: 100%;
+            padding: 18px 25px;
+            background: white;
+            border: 2px solid #3498db;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1);
+        }
+        
+        .dropdown-btn:hover {
+            background: #f1f8ff;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .dropdown-btn i:first-child {
+            margin-right: 15px;
+            color: #3498db;
+            font-size: 22px;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            max-height: 500px;
+            overflow-y: auto;
+            z-index: 1000;
+            margin-top: 10px;
+            padding: 20px;
+        }
+        
+        .dropdown-content.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .category-grid-dropdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .category-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid #3498db;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .category-item:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .category-item i {
+            color: #3498db;
+            font-size: 20px;
+            width: 30px;
+        }
+        
+        .category-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        
+        .category-desc {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+        
+        .category-count {
+            margin-left: auto;
+            background: #3498db;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .selected-category {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 30px auto 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #2ecc71;
+            border-right: 5px solid #2ecc71;
+        }
+        
+        .selected-category span {
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+        
+        #currentCategory {
+            color: #2ecc71;
+            font-size: 22px;
+            margin-left: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dropdown-btn {
+                padding: 15px 20px;
+                font-size: 18px;
+            }
+            
+            .category-grid-dropdown {
+                grid-template-columns: 1fr;
+            }
+            
+            .selected-category {
+                padding: 15px;
+            }
+            
+            #currentCategory {
+                font-size: 18px;
+                display: block;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+  
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-briefcase"></i>
+                <span>Partixy</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#home">Home </a>
+                <a href="#categories">Category</a>
+                <a href="#how-it-works">How to Work</a>
+                <a href="#workers">Worker</a>
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="#register" class="btn-register">Register</a>
+            </div>
+            
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Part Time worker <span class="highlight">Search at Home </span></h1>
+                <p>Driver, Coock, Sweeper, Electrician and  50+ Services</p>
+                
+           
+                <div class="search-box">
+                    <div class="search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="What kind of workers do you need??">
+                       
+
+                    </div>
+                    <div class="search-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="locationInput" placeholder="Your City">
+                    </div>
+                    <button class="btn-search" onclick="searchWorkers()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <img src="cover.img.png" alt="Workers">
+            </div>
+        </div>
+    </section>
+
+    <!-- New Category Dropdown Section -->
+    <section class="category-dropdown-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 10px;">
+              All  <span>Category</span> See
+            </h2>
+            <p class="section-subtitle" style="text-align: center; margin-bottom: 30px;">
+                20+ Category, 1000+ Workers
+            </p>
+            
+            <!-- Dropdown Container -->
+            <div class="dropdown-container">
+                <button class="dropdown-btn" onclick="toggleDropdown()">
+                    <i class="fas fa-list"></i>
+                    Select Category (20+ Option)
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                
+                <div class="dropdown-content" id="categoryDropdown">
+                    <!-- Categories will be loaded by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Selected Category Display -->
+            <div class="selected-category" id="selectedCategory">
+                <span>selected categories: </span>
+                <strong id="currentCategory">None</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Popular <span>Categories</span></h2>
+            <p class="section-subtitle">100+ workers available</p>
+            
+            <div class="categories-grid" id="categoriesContainer">
+                <!-- Popular categories will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+ 
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">how-<span>it-works </span></h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>Select Category</h3>
+                    <p>Select Category according to your need</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>select worker</h3>
+                    <p>select worker according to Rating and Rate</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>Book now </h3>
+                    <p>Select date and Time</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">4</div>
+                    <h3>Complete</h3>
+                    <p>Worker Will come to Work </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="workers" id="workers">
+        <div class="container">
+            <h2 class="section-title">Top <span>workers</span></h2>
+            <p class="section-subtitle">According to Top Ratings workers</p>
+            
+            <div class="workers-grid" id="workersContainer">
+                <!-- Workers will be loaded here -->
+            </div>
+            
+            <div class="text-center">
+                <button class="btn-view-all" onclick="viewAllWorkers()">
+                    See all workers
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Partixy</h3>
+                    <p>platform of add to part time workers and customers</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#categories">Categories</a>
+                    <a href="#how-it-works">How it work</a>
+                    <a href="login.html">Login </a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i>7004601013</p>
+                    <p><i class="fas fa-envelope"></i>anandsinghr652@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026.All right reserve</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>रजिस्टर करें</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('customer')">customer</button>
+                <button class="tab-btn" onclick="openTab('worker')">Worker</button>
+            </div>
+            
+     
+            <form id="customerForm" class="tab-content active" onsubmit="registerCustomer(event)">
+                <div class="form-group">
+                    <label>Full Name  *</label>
+                    <input type="text" id="cName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="cEmail" required>
+                </div>
+                <div class="form-group">
+                    <label> Phone Number</label>*</label>
+                    <input type="tel" id="cPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>password*</label>
+                    <input type="password" id="cPassword" required>
+                </div>
+                <button type="submit" class="btn-submit">Register</button>
+            </form>
+            
+        
+            <form id="workerForm" class="tab-content" onsubmit="registerWorker(event)">
+                <div class="form-group">
+                    <label>Full Name  *</label>
+                    <input type="text" id="wName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="wEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="wPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="wCategory" required>
+                        <option value="">Select </option>
+                        <!-- More options will be added by JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Rate Per Hour (₹) *</label>
+                    <input type="number" id="wRate" required>
+                </div>
+                <div class="form-group">
+                    <label>password*</label>
+                    <input type="password" id="wPassword" required>
+                </div>
+                <button type="submit" class="btn-submit">Register Now </button>
+            </form>
+            <div id="workerList" class="worker-grid"></div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Categories Data (20 Categories)
+      /*  const allCategories = [
+            { id: 1, name: 'Driver', icon: 'fas fa-car', count: 150, description: 'Car, Bike, Truck Driver' },
+            { id: 2, name: 'cook', icon: 'fas fa-utensils', count: 200, description: 'House Cook,Hotel safe' },
+            { id: 3, name: 'Sweeper', icon: 'fas fa-broom', count: 300, description: 'House, office, washing Car' },
+            { id: 4, name: 'Electrician', icon: 'fas fa-bolt', count: 120, description: 'Wiring, Repair, Instalation' },
+            { id: 5, name: 'Plumber', icon: 'fas fa-wrench', count: 100, description: 'Pipeline, tank,  Null Repair' },
+            { id: 6, name: 'Carpanter', icon: 'fas fa-hammer', count: 80, description: 'Furniture, Gate, Window' },
+            { id: 7, name: 'Panter', icon: 'fas fa-paint-roller', count: 90, description: 'wall, Furniture' },
+            { id: 8, name: 'AC Machanic', icon: 'fas fa-snowflake', count: 60, description: 'AC Servicing and Repair' },
+            { id: 9, name: 'Computer Technician', icon: 'fas fa-laptop', count: 110, description: 'Computer Repair and softwere' },
+            { id: 10, name: 'Mobile Repair', icon: 'fas fa-mobile-alt', count: 95, description: 'Mobile Phone Repair' },
+            { id: 11, name: 'Gardner', icon: 'fas fa-leaf', count: 70, description: 'Garding , tree and plant care' },
+            { id: 12, name: 'Delevery Boy', icon: 'fas fa-shipping-fast', count: 250, description: 'Parcel, Food Delivery' },
+            { id: 13, name: 'Security gard', icon: 'fas fa-shield-alt', count: 180, description: 'Security Guard, Watchman' },
+            { id: 14, name: 'Tution Teacher', icon: 'fas fa-chalkboard-teacher', count: 150, description: 'Home Tuition, Coaching' },
+            { id: 15, name: 'Beautician ', icon: 'fas fa-spa', count: 85, description: 'Beauty Parlour, Makeup Artist' },
+            { id: 16, name: 'Tailor', icon: 'fas fa-tshirt', count: 120, description: 'Sewing, stitching, alteration' },
+            { id: 17, name: 'Machanic', icon: 'fas fa-tools', count: 130, description: 'bike, car mechanic' },
+            { id: 18, name: 'Event manager ', icon: 'fas fa-birthday-cake', count: 65, description: 'Weddings, parties, functions' },
+            { id: 19, name: 'Photographer', icon: 'fas fa-camera', count: 75, description: 'Photography, Videography' },
+            { id: 20, name: 'data entry', icon: 'fas fa-keyboard', count: 140, description: 'Data Entry, Typing' }
+        ];*/
+
+        // Load Categories in Dropdown
+        function loadCategoriesDropdown() {
+            const dropdownContent = document.getElementById('categoryDropdown');
+            
+            if (dropdownContent) {
+                dropdownContent.innerHTML = `
+                    <div class="category-grid-dropdown">
+                        ${allCategories.map(cat => `
+                            <div class="category-item" onclick="selectCategory('${cat.name}', ${cat.count})">
+                                <i class="${cat.icon}"></i>
+                                <div style="flex: 1;">
+                                    <div class="category-name">${cat.name}</div>
+                                    <div class="category-desc">${cat.description}</div>
+                                </div>
+                                <span class="category-count">${cat.count}+</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            <a href="workers.html" class="view-all-btn">See All Workers</a>
+
+            
+            // Also load categories in registration form
+            const categorySelect = document.getElementById('wCategory');
+            if (categorySelect) {
+                // Clear existing options except first
+                while (categorySelect.options.length > 1) {
+                    categorySelect.remove(1);
+                }
+                
+                // Add all categories
+                allCategories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.name;
+                    option.textContent = cat.name;
+                    categorySelect.appendChild(option);
+                });
+            }
+        }
+
+        // Toggle Dropdown
+        function toggleDropdown() {
+            const dropdown = document.getElementById('categoryDropdown');
+            dropdown.classList.toggle('show');
+            
+            // Change chevron icon
+            const chevron = document.querySelector('.dropdown-btn i.fa-chevron-down');
+            if (dropdown.classList.contains('show')) {
+                chevron.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            } else {
+                const chevronUp = document.querySelector('.dropdown-btn i.fa-chevron-up');
+                if (chevronUp) {
+                    chevronUp.classList.replace('fa-chevron-up', 'fa-chevron-down');
+                }
+            }
+        }
+
+        // Select Category
+        function selectCategory(categoryName, workerCount) {
+            // Update selected category display
+            document.getElementById('currentCategory').textContent = `${categoryName} (${workerCount}+ वर्कर्स)`;
+            
+            // Update search box
+            document.getElementById('searchInput').value = categoryName;
+            
+            // Close dropdown
+            const dropdown = document.getElementById('categoryDropdown');
+            dropdown.classList.remove('show');
+            
+            // Change chevron back to down
+            const chevron = document.querySelector('.dropdown-btn i.fa-chevron-up');
+            if (chevron) {
+                chevron.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            }
+            
+            // Search for workers in this category
+            searchWorkersByCategory(categoryName);
+        }
+
+        // Search Workers by Category
+        function searchWorkersByCategory(category) {
+            // Show loading
+            const currentCatElement = document.getElementById('currentCategory');
+            const originalText = currentCatElement.innerHTML;
+            currentCatElement.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${category} वर्कर्स ढूंढ रहे हैं...`;
+            
+            // Here you can call your existing searchWorkers function
+            // For now, just update the search input
+            document.getElementById('searchInput').value = category;
+            
+            // Simulate search
+            setTimeout(() => {
+                // Call your existing search function
+                if (typeof searchWorkers === 'function') {
+                    searchWorkers();
+                }
+                
+                // Restore text
+                setTimeout(() => {
+                    currentCatElement.innerHTML = originalText;
+                }, 2000);
+            }, 1000);
+        }
+
+        // Load top 6 categories in popular section
+        function loadPopularCategories() {
+            const container = document.getElementById('categoriesContainer');
+            if (container) {
+                const topCategories = allCategories.slice(0, 6);
+                container.innerHTML = topCategories.map(cat => `
+                    <div class="category-card" onclick="selectCategory('${cat.name}', ${cat.count})">
+                        <i class="${cat.icon}"></i>
+                        <h3>${cat.name}</h3>
+                        <p>${cat.count}+ वर्कर्स</p>
+                        <div class="category-stats">व्यू करें →</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('categoryDropdown');
+            const dropdownBtn = document.querySelector('.dropdown-btn');
+            
+            if (dropdown && dropdownBtn && 
+                !dropdown.contains(event.target) && 
+                !dropdownBtn.contains(event.target)) {
+                dropdown.classList.remove('show');
+                
+                // Change chevron back to down
+                const chevron = document.querySelector('.dropdown-btn i.fa-chevron-up');
+                if (chevron) {
+                    chevron.classList.replace('fa-chevron-up', 'fa-chevron-down');
+                }
+            }
+        });
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCategoriesDropdown();
+            loadPopularCategories();
+        });
+
+
+
+       
+fetch("get_workers.php")
+.then(res => res.json())
+.then(data => {
+  let html = "";
+
+  data.workers.forEach(w => {
+    html += `
+      <div class="worker-card">
+        <h3>${w.full_name}</h3>
+        <p>${w.category}</p>
+        <p>₹${w.hourly_rate} / घंटा</p>
+        <p>Experience: ${w.experience}</p>
+        <p>⭐ ${w.rating} | Jobs: ${w.jobs_completed}</p>
+        <button>Hire करें</button>
+      </div>
+    `;
+  });
+
+  document.getElementById("workerList").innerHTML = html;
+});
+
+
+    </script>
+</body>
+</html>

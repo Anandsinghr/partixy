@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Worker Profile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="workerProfile"></div>
+
+<script src="script.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  loadWorkerProfile(params.get("id"));
+</script>
+
+</body>
+</html>
